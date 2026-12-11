@@ -5,3 +5,4 @@ weasyprint>=60.0
 trafilatura>=1.8
 PyYAML>=6.0
 Flask>=3.0
+gunicorn>=21.2

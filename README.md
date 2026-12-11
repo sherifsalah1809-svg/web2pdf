@@ -48,6 +48,26 @@ served back through the app. It's meant to be run on your own machine (or
 an internal server you control) — there's no auth layer, so don't expose
 port 5000 to the open internet as-is.
 
+### Deploying it to a public URL
+
+The repo includes a `Dockerfile` and `render.yaml` for deploying to
+[Render](https://render.com) (or any Docker-based host — Fly.io, Railway,
+a VPS, etc.):
+
+1. On Render: **New +** → **Blueprint**, pick this repo. Render reads
+   `render.yaml` and builds the `Dockerfile` automatically (free plan).
+2. The container installs WeasyPrint's native dependencies (Pango, Cairo,
+   GDK-Pixbuf) explicitly, since a plain Python buildpack won't have them.
+3. It runs under `gunicorn` with **one worker** (`--workers 1`, multiple
+   `--threads`) — job state lives in an in-memory store inside the
+   process, so more than one worker would split jobs across stores that
+   can't see each other. Fine for personal/small-team use; swap in Redis
+   or a DB-backed job store first if you need to scale past one worker.
+4. There's still no login on the API/UI — if the deployed URL is public,
+   anyone with the link can submit crawl jobs. Add auth (e.g. a reverse
+   proxy with basic auth, or an `X-API-Key` check in `webapp/app.py`)
+   before sharing the link widely.
+
 ### REST API
 
 The UI is a thin client over a small JSON API, usable directly (e.g. from
