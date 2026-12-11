@@ -4,7 +4,10 @@
 # "python" buildpack usually won't have, so this builds them explicitly
 # rather than relying on the host's Python runtime image.
 
-FROM python:3.11-slim
+# Pinned to bookworm explicitly: the floating "slim" tag can move to a
+# newer Debian release whose package names differ (e.g. gdk-pixbuf's
+# package was renamed), which breaks this apt-get list without warning.
+FROM python:3.11-slim-bookworm
 
 # Pango/Cairo/GDK-Pixbuf for WeasyPrint, plus DejaVu fonts (used by the
 # generated PDFs) and shared-mime-info (content-type sniffing).
@@ -12,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpango-1.0-0 \
     libpangocairo-1.0-0 \
     libpangoft2-1.0-0 \
-    libgdk-pixbuf2.0-0 \
+    libgdk-pixbuf-2.0-0 \
     libcairo2 \
     libffi8 \
     shared-mime-info \
