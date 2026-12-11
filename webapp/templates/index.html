@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web2PDF</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-header">
+      <h1>Web2PDF</h1>
+      <p class="tagline">Crawl a site's internal links, pull out the accessible text, and export a formatted PDF — for one site or a whole batch.</p>
+    </header>
+
+    <main>
+      <form id="job-form" class="card">
+        <div class="field-group" id="sites-container">
+          <label>Seed URLs</label>
+          <div class="site-row">
+            <input type="url" class="site-url" placeholder="https://example.com" required>
+            <input type="text" class="site-name" placeholder="Label (optional)">
+            <button type="button" class="remove-site" title="Remove this URL" disabled>&times;</button>
+          </div>
+        </div>
+        <button type="button" id="add-site" class="link-btn">+ Add another URL</button>
+
+        <div class="options-grid">
+          <label>Max crawl depth
+            <input type="number" id="max_depth" min="0" max="5" value="2">
+          </label>
+          <label>Max pages per site
+            <input type="number" id="max_pages" min="1" max="200" value="30">
+          </label>
+          <label>Delay between requests (s)
+            <input type="number" id="delay_seconds" min="0" max="10" step="0.1" value="0.5">
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include_subdomains">
+            Include subdomains
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="respect_robots" checked>
+            Respect robots.txt
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="combine">
+            Combine all sites into one PDF
+          </label>
+          <label>Only crawl URLs matching (regex, optional)
+            <input type="text" id="url_include_regex" placeholder="e.g. /blog/.*">
+          </label>
+          <label>Never crawl URLs matching (regex, optional)
+            <input type="text" id="url_exclude_regex" placeholder="e.g. /tag/.*">
+          </label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="primary-btn">Crawl &amp; export PDF</button>
+        <p id="form-error" class="error-text" hidden></p>
+      </form>
+
+      <section id="progress-card" class="card" hidden>
+        <h2>Job progress</h2>
+        <div id="sites-progress"></div>
+        <details class="log-details">
+          <summary>Crawl log</summary>
+          <pre id="job-log"></pre>
+        </details>
+      </section>
+
+      <section id="results-card" class="card" hidden>
+        <h2>Downloads</h2>
+        <ul id="results-list"></ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">Web2PDF — Author: Sherif Salah</footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

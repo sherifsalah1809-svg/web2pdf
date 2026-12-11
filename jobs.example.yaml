@@ -1,0 +1,30 @@
+# Example Web2PDF batch job config.
+# Run with: python -m web2pdf.cli --config jobs.example.yaml --output-dir ./out
+
+crawl:
+  max_depth: 2
+  max_pages: 40
+  delay_seconds: 0.5
+  respect_robots: true
+  include_subdomains: false
+
+extract:
+  min_confidence_words: 40
+  include_images: true
+  include_tables: true
+  include_code_blocks: true
+
+pdf:
+  page_size: A4
+  include_toc: true
+  include_link_appendix: true
+  include_cover_page: true
+  combine_sites_into_one_pdf: false
+
+sites:
+  - url: https://example.com
+    name: "Example Site"
+  - url: https://docs.example.org
+    name: "Example Docs"
+    max_depth: 3          # per-site override of the shared crawl defaults above
+    max_pages: 80

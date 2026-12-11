@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-11T18:10:28.026741+00:00",
+  "sites": [
+    {
+      "url": "http://127.0.0.1:8743/",
+      "name": "http://127.0.0.1:8743/",
+      "pages_crawled": 3,
+      "pages_failed": 1,
+      "words_extracted": 308,
+      "pdf": "127.0.0.1_8743.pdf",
+      "duration_s": 0.33,
+      "errors": [
+        "http://127.0.0.1:8743/careers.html: HTTP 404"
+      ],
+      "status": "ok"
+    }
+  ]
+}

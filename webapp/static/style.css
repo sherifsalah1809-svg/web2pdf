@@ -1,0 +1,172 @@
+:root {
+  --navy: #0f2541;
+  --navy-2: #16314f;
+  --blue: #1a5fb4;
+  --bg: #f4f6f9;
+  --border: #dbe2ea;
+  --text: #1a1a1a;
+  --muted: #6b7686;
+  --ok: #157f3c;
+  --fail: #b3281e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--navy);
+}
+.tagline { color: var(--muted); margin-top: 0.25rem; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 37, 65, 0.04);
+}
+
+label { display: block; font-size: 0.85rem; color: var(--navy-2); font-weight: 600; margin-bottom: 0.3rem; }
+
+input[type="url"], input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #fbfcfd;
+}
+input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+.site-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.remove-site {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--fail);
+  border-radius: 6px;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.remove-site:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.5; }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  margin-bottom: 1rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.options-grid label.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+.options-grid label.checkbox-label input { width: auto; }
+
+.primary-btn {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.primary-btn:hover:not(:disabled) { background: var(--navy-2); }
+
+.error-text { color: var(--fail); margin-top: 0.75rem; font-size: 0.9rem; }
+
+.site-progress-row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.site-progress-row .title { font-weight: 600; color: var(--navy-2); }
+.site-progress-row .meta { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+.status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+}
+.status-queued { background: #eef1f5; color: var(--muted); }
+.status-running { background: #e6f0ff; color: var(--blue); }
+.status-ok { background: #e4f6ea; color: var(--ok); }
+.status-failed { background: #fdeceb; color: var(--fail); }
+
+.log-details { margin-top: 1rem; }
+.log-details summary { cursor: pointer; color: var(--blue); font-size: 0.9rem; }
+#job-log {
+  background: #0f2541;
+  color: #d8e4f2;
+  font-size: 0.78rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin-top: 0.5rem;
+}
+
+#results-list { list-style: none; padding: 0; margin: 0; }
+#results-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+#results-list li:last-child { border-bottom: none; }
+#results-list a {
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.app-footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem; }
+
+@media (max-width: 600px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .site-row { grid-template-columns: 1fr; }
+}

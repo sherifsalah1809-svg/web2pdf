@@ -1,0 +1,21 @@
+[project]
+name = "web2pdf"
+version = "1.0.0"
+description = "Crawl websites and render their accessible content into formatted PDFs"
+authors = [{name = "Sherif Salah"}]
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "weasyprint>=60.0",
+    "trafilatura>=1.8",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+web2pdf = "web2pdf.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
